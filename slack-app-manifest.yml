@@ -1,0 +1,50 @@
+# Slack app manifest for Productlore.
+# api.slack.com/apps -> Create New App -> From a manifest -> paste this file.
+#
+# Socket Mode is ON so /decision works locally without a public URL:
+#   1. Basic Information -> App-Level Tokens -> Generate (scope: connections:write)
+#      -> put it in .env as SLACK_APP_TOKEN=xapp-...
+#   2. Install App -> Install to Workspace -> copy the Bot User OAuth Token (xoxb-...)
+#      and paste it in Productlore -> Sources -> Connect -> Slack.
+#
+# Production over HTTP instead: set socket_mode_enabled: false, add
+#   url: https://YOUR_HOST/api/slack/commands        (under the slash command)
+#   request_url: https://YOUR_HOST/api/slack/interactions  (under interactivity)
+# and set SLACK_SIGNING_SECRET (+ SLACK_CLIENT_ID/SECRET for "Add to Slack",
+# redirect URL https://YOUR_HOST/api/integrations/slack/callback).
+display_information:
+  name: Productlore
+  description: Product memory - log decisions and ask why, with citations.
+  background_color: "#3b3486"
+features:
+  bot_user:
+    display_name: Productlore
+    always_online: false
+  slash_commands:
+    - command: /decision
+      description: Log a product decision in Productlore (add text to have AI draft it)
+      usage_hint: "[what was decided and why]"
+      should_escape: false
+  shortcuts:
+    - name: Log as decision
+      type: message
+      callback_id: productlore_log_message
+      description: Turn this message into a Productlore decision record
+oauth_config:
+  scopes:
+    bot:
+      - commands
+      - chat:write
+      - channels:history
+      - channels:read
+      - channels:join
+      - groups:history
+      - groups:read
+      - users:read
+      - users:read.email
+settings:
+  interactivity:
+    is_enabled: true
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false

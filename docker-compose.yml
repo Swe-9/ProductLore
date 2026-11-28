@@ -1,0 +1,52 @@
+# Production-like stack: Postgres 17 + pgvector, migrations, web and worker.
+#   docker compose up --build
+#   docker compose run --rm migrate seed     # optional demo workspace
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: productlore
+      POSTGRES_PASSWORD: productlore
+      POSTGRES_DB: productlore
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U productlore']
+      interval: 5s
+      retries: 10
+
+  migrate:
+    build: .
+    command: migrate
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://productlore:productlore@db:5432/productlore
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://productlore:productlore@db:5432/productlore
+      NODE_ENV: production
+    ports: ['3000:3000']
+    restart: unless-stopped
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  # The background worker MUST run next to the web app: it indexes uploads and
+  # runs AI drafts, meeting extraction, connector syncs and the assumption watcher.
+  worker:
+    build: .
+    command: worker
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://productlore:productlore@db:5432/productlore
+      NODE_ENV: production
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+volumes:
+  pgdata:

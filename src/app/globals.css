@@ -1,0 +1,399 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+ * Productlore design tokens. Warm and playful: a coral-to-pink brand on cream
+ * paper, sunny accents, and one colour per section of the app (see .tone-*).
+ * Semantic success / warning / danger / info stay AA-legible on their surface.
+ * ------------------------------------------------------------------------- */
+:root {
+  --radius: 0.85rem;
+  --background: oklch(0.982 0.012 85);
+  --foreground: oklch(0.23 0.03 40);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.23 0.03 40);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.23 0.03 40);
+  --primary: oklch(0.55 0.19 32);
+  --primary-foreground: oklch(0.99 0.01 60);
+  --brand-2: oklch(0.6 0.21 355);
+  --sun: oklch(0.86 0.16 88);
+  --secondary: oklch(0.955 0.02 70);
+  --secondary-foreground: oklch(0.3 0.05 40);
+  --muted: oklch(0.957 0.014 75);
+  --muted-foreground: oklch(0.47 0.03 45);
+  --accent: oklch(0.95 0.03 50);
+  --accent-foreground: oklch(0.38 0.12 35);
+  /* Status colours double as text colours, so they are dark enough for 4.5:1 on white and on their own tinted chips. */
+  --destructive: oklch(0.5 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.48 0.12 158);
+  --warning: oklch(0.72 0.16 70);
+  --warning-foreground: oklch(0.42 0.11 60);
+  --info: oklch(0.5 0.13 245);
+  --border: oklch(0.91 0.018 70);
+  --input: oklch(0.88 0.022 65);
+  --ring: oklch(0.62 0.18 35);
+  --sidebar: oklch(0.965 0.02 80);
+  --shadow-color: 25 40% 30%;
+  --grid: oklch(0.55 0.08 50 / 0.07);
+  /* Section colour; the app shell sets .tone-* on <main> so page headers and tabs pick it up. */
+  --tone: var(--primary);
+  --tone-ink: var(--primary);
+}
+
+.dark {
+  /*
+   * Dark theme: warm cocoa charcoal instead of near-black, clearly separated
+   * surface levels (page < sidebar < card < popover), bright body text and
+   * secondary text that stays above 4.5:1 on cards and muted chips.
+   */
+  --background: oklch(0.205 0.014 45);
+  --foreground: oklch(0.97 0.008 70);
+  --card: oklch(0.25 0.016 45);
+  --card-foreground: oklch(0.97 0.008 70);
+  --popover: oklch(0.275 0.018 45);
+  --popover-foreground: oklch(0.97 0.008 70);
+  --primary: oklch(0.76 0.14 40);
+  --primary-foreground: oklch(0.2 0.04 35);
+  --brand-2: oklch(0.74 0.16 355);
+  --sun: oklch(0.84 0.14 88);
+  --secondary: oklch(0.31 0.02 45);
+  --secondary-foreground: oklch(0.95 0.01 70);
+  --muted: oklch(0.3 0.016 45);
+  --muted-foreground: oklch(0.8 0.02 60);
+  --accent: oklch(0.33 0.035 40);
+  --accent-foreground: oklch(0.96 0.03 50);
+  --destructive: oklch(0.7 0.19 25);
+  --destructive-foreground: oklch(0.18 0.03 25);
+  --success: oklch(0.78 0.15 158);
+  --warning: oklch(0.82 0.14 75);
+  --warning-foreground: oklch(0.88 0.12 80);
+  --info: oklch(0.79 0.12 240);
+  --border: oklch(0.37 0.018 45);
+  --input: oklch(0.42 0.02 45);
+  --ring: oklch(0.76 0.14 40);
+  --sidebar: oklch(0.225 0.015 45);
+  --shadow-color: 20 40% 4%;
+  --grid: oklch(0.9 0.05 60 / 0.05);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand-2: var(--brand-2);
+  --color-sun: var(--sun);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --shadow-xs: 0 1px 2px hsl(var(--shadow-color) / 0.06);
+  --shadow-sm: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 1px 3px hsl(var(--shadow-color) / 0.08);
+  --shadow-md: 0 2px 4px hsl(var(--shadow-color) / 0.05), 0 6px 16px -4px hsl(var(--shadow-color) / 0.12);
+  --shadow-lg: 0 4px 8px hsl(var(--shadow-color) / 0.06), 0 16px 40px -8px hsl(var(--shadow-color) / 0.22);
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-pop: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-pulse-ring: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-wiggle: wiggle 0.5s ease-in-out;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--tilt, 0deg));
+    }
+    50% {
+      transform: translateY(-8px) rotate(var(--tilt, 0deg));
+    }
+  }
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    25% {
+      transform: rotate(-9deg);
+    }
+    75% {
+      transform: rotate(9deg);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes pulse-ring {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in oklch, var(--warning) 45%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 0 6px color-mix(in oklch, var(--warning) 0%, transparent);
+    }
+  }
+  @keyframes slide-in {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes confetti-fall {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 22%, transparent);
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  kbd {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  /* Brand gradient text and surfaces. */
+  .text-gradient {
+    background: linear-gradient(100deg, var(--primary), var(--brand-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-brand {
+    background: linear-gradient(135deg, var(--primary), color-mix(in oklch, var(--primary) 55%, var(--brand-2)));
+  }
+  /* White text sits on brand surfaces, so dark mode uses a deeper brand tone there. */
+  .dark .bg-brand {
+    background: linear-gradient(135deg, oklch(0.55 0.18 32), oklch(0.52 0.2 355));
+  }
+  .font-display {
+    font-family: var(--font-display);
+  }
+  /* Sunny paper backdrop for the app canvas: soft colour blobs and a dotted grain. */
+  .bg-paper {
+    background:
+      radial-gradient(40rem 22rem at 100% -4rem, color-mix(in oklch, var(--sun) 22%, transparent), transparent 70%),
+      radial-gradient(36rem 20rem at -6rem 0, color-mix(in oklch, var(--brand-2) 9%, transparent), transparent 70%),
+      radial-gradient(circle at 1px 1px, var(--grid) 1px, transparent 0) 0 0 / 22px 22px,
+      var(--background);
+    background-attachment: fixed;
+  }
+  /* A chunky "sticker" card with a hard offset shadow, used for the playful highlights. */
+  .sticker {
+    border: 1.5px solid color-mix(in oklch, var(--foreground) 85%, transparent);
+    box-shadow: 4px 4px 0 0 color-mix(in oklch, var(--foreground) 85%, transparent);
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  a.sticker:hover,
+  button.sticker:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 color-mix(in oklch, var(--foreground) 85%, transparent);
+  }
+  a.sticker:active,
+  button.sticker:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 0 color-mix(in oklch, var(--foreground) 85%, transparent);
+  }
+  /* Marker-pen highlight behind a word. */
+  .marker {
+    background: linear-gradient(transparent 58%, color-mix(in oklch, var(--sun) 75%, transparent) 58%, color-mix(in oklch, var(--sun) 75%, transparent) 92%, transparent 92%);
+    padding: 0 0.12em;
+  }
+  .dark .marker {
+    background: linear-gradient(transparent 62%, color-mix(in oklch, var(--primary) 45%, transparent) 62%, color-mix(in oklch, var(--primary) 45%, transparent) 94%, transparent 94%);
+  }
+  /*
+   * One colour per section, so every area of the app is recognisable at a
+   * glance. `.tone-x` sets --tone; `.tone-chip` / `.tone-text` / `.tone-bar` use it.
+   */
+  .tone-coral {
+    --tone: oklch(0.6 0.18 32);
+    --tone-ink: oklch(0.45 0.16 32);
+  }
+  .tone-sun {
+    --tone: oklch(0.78 0.16 80);
+    --tone-ink: oklch(0.47 0.11 65);
+  }
+  .tone-mint {
+    --tone: oklch(0.7 0.14 160);
+    --tone-ink: oklch(0.43 0.1 160);
+  }
+  .tone-sky {
+    --tone: oklch(0.68 0.13 235);
+    --tone-ink: oklch(0.45 0.13 245);
+  }
+  .tone-grape {
+    --tone: oklch(0.6 0.17 300);
+    --tone-ink: oklch(0.45 0.17 300);
+  }
+  .tone-berry {
+    --tone: oklch(0.62 0.2 355);
+    --tone-ink: oklch(0.47 0.18 355);
+  }
+  .tone-slate {
+    --tone: oklch(0.6 0.03 60);
+    --tone-ink: oklch(0.42 0.03 50);
+  }
+  .dark :is(.tone-coral, .tone-sun, .tone-mint, .tone-sky, .tone-grape, .tone-berry, .tone-slate),
+  .dark:is(.tone-coral, .tone-sun, .tone-mint, .tone-sky, .tone-grape, .tone-berry, .tone-slate) {
+    --tone-ink: color-mix(in oklch, var(--tone) 70%, white);
+  }
+  .tone-chip {
+    background: color-mix(in oklch, var(--tone) 17%, var(--card));
+    color: var(--tone-ink);
+  }
+  .tone-solid {
+    background: var(--tone);
+    color: white;
+  }
+  .tone-text {
+    color: var(--tone-ink);
+  }
+  .tone-bar {
+    background: var(--tone);
+  }
+  .tone-border {
+    border-color: color-mix(in oklch, var(--tone) 45%, var(--border));
+  }
+  .tone-wash {
+    background: linear-gradient(135deg, color-mix(in oklch, var(--tone) 14%, var(--card)), var(--card) 70%);
+  }
+  .bg-hero {
+    background:
+      radial-gradient(60rem 18rem at 0% 0%, color-mix(in oklch, var(--primary) 14%, transparent), transparent 70%),
+      radial-gradient(40rem 16rem at 100% 0%, color-mix(in oklch, var(--brand-2) 11%, transparent), transparent 70%);
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  /* Interactive card: lift on hover, press on click. */
+  .card-hover {
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: color-mix(in oklch, var(--primary) 28%, var(--border));
+  }
+  .card-hover:active {
+    transform: translateY(0);
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--muted) 25%, color-mix(in oklch, var(--muted) 60%, var(--card)) 50%, var(--muted) 75%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+    border-radius: var(--radius-md);
+  }
+  /* Staggered entrance for lists: set --i on children. */
+  .stagger > * {
+    animation: var(--animate-fade-up);
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
